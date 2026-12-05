@@ -94,8 +94,17 @@ as-cmd -b --compression=none       # raw PCM, for older apps
 - Layouts with more than two channels are downmixed to stereo (the LFE channel is dropped). Opus is always 48 kHz, so other capture rates are resampled.
 - The app shows the codec, lost and late packets, dropped packets and underruns under the playback status.
 - If the server was built without Opus support, it defaults to PCM.
-- The app hides one to three lost Opus packets by repeating and fading the last frame. The Latency / Stability slider on the Audio tab picks how much buffering it keeps.
+- The app hides one to three lost Opus packets by repeating and fading the last frame. The Latency / Stability slider on the Audio tab picks how much buffering it keeps (see [Audio Settings](#audio-settings-android)).
 - The Windows GUI server sends Opus at 128 kbit/s by default. Pick another bitrate, or uncompressed PCM, in the Compression box on the Server tab.
+
+
+## Audio Settings (Android)
+These are on the app's Audio tab. They only change playback on the phone.
+
+- **Latency / Stability**: Low latency, Balanced or Stable. The app waits 20 ms, 60 ms or 150 ms of audio before it starts playing. A bigger buffer survives Wi-Fi hiccups but adds delay. The app also raises its buffer by itself after underruns. Stable releases the Wi-Fi lock and asks Android for its power-saving deep-buffer output.
+- **Buffer Scale**: a multiple of the minimum buffer size Android reports for the audio track. Higher values are safer against crackling and add delay.
+- **Volume (Linear Gain)**: the app's own volume. It doesn't change the system volume.
+- **Loudness Enhancer**: extra gain in mB, up to 3000. It doesn't change the system volume. Too much loudness will hurt your ears. With it on, the app doesn't ask for the low-latency output, because effects usually can't attach to it.
 
 
 ## Battery Saving (Silence Detection)
